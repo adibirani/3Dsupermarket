@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#234d3b">
+  <title>بازارچه — فروشگاه سه‌بعدی</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23234d3b'/%3E%3Cpath d='M18 24h28l-4 23H22zM24 25l8-13 8 13' stroke='%23f4ecd8' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="viewport" tabindex="-1" aria-label="محیط سه‌بعدی فروشگاه، با کلیدهای جهت یا W A S D حرکت کنید"></main>
+  <header class="topbar">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h22l-3 15H8zM10 12l6-9 6 9M12 17v6m8-6v6"/></svg><span>بازارچه</span><span class="divider"></span><small>قدم بزن، کشف کن</small></div>
+    <button id="help-toggle" class="icon-button" aria-label="راهنمای حرکت" aria-expanded="false">?</button>
+  </header>
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <div class="eyebrow"><span></span> فروشگاه مجازی</div>
+    <h1 id="welcome-title">یک قدم تا<br>داخل فروشگاه.</h1>
+    <p>میان قفسه‌ها قدم بزنید.<br>محصولات و قیمت‌ها را از نزدیک ببینید.</p>
+    <button id="enter" class="primary">شروع گشت‌وگذار <span aria-hidden="true">←</span></button>
+    <div class="welcome-hint">W A S D <span>حرکت</span> · <span>کشیدن ماوس برای نگاه</span></div>
+  </section>
+  <aside id="help" class="help" hidden>
+    <strong>راهنمای گشت‌وگذار</strong>
+    <p>حرکت: کلیدهای جهت یا W A S D</p>
+    <p>نگاه: کلیک کنید و ماوس را بکشید</p>
+    <p>Q / E: چرخیدن به چپ و راست</p>
+    <p>Esc: رها کردن کنترل ماوس</p>
+    <p>در موبایل: دکمه‌های حرکت و کشیدن تصویر</p>
+  </aside>
+  <footer id="controls" class="controls" hidden>
+    <span class="location"><span></span><span id="location">ورودی فروشگاه</span></span>
+    <div class="actions">
+      <button id="reset" title="بازگشت به ورودی">↶ <span>ورودی</span></button>
+      <button id="mouse" title="کنترل نگاه با ماوس">◎ <span>کنترل ماوس</span></button>
+      <label class="quality"><span class="sr-only">کیفیت نمایش</span><select id="quality" aria-label="کیفیت نمایش"><option value="low">کیفیت سبک</option><option value="balanced" selected>کیفیت متعادل</option></select></label>
+    </div>
+  </footer>
+  <div id="touch" class="touch" hidden aria-label="دکمه‌های حرکت">
+    <button data-move="forward" aria-label="حرکت به جلو">↑</button>
+    <button data-move="left" aria-label="حرکت به چپ">←</button>
+    <button data-move="back" aria-label="حرکت به عقب">↓</button>
+    <button data-move="right" aria-label="حرکت به راست">→</button>
+  </div>
+  <div id="status" role="status">در حال آماده‌سازی فروشگاه…</div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
