@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test navigation.test.mjs"
+    "test": "node --test navigation.test.mjs placement-locations.test.mjs"
   },
   "dependencies": { "three": "0.182.0" }
 }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت محصولات | بازارچه</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="masthead">
+    <div><span class="eyebrow">بازارچه · پنل مدیریت</span><h1>مدیریت محصولات</h1></div>
+    <a class="back" href="index.html">بازگشت به فروشگاه</a>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <div class="workspace">
+      <section class="panel catalog" aria-labelledby="catalog-title">
+        <div class="section-head"><h2 id="catalog-title">فهرست محصولات</h2><button id="new-product" type="button">محصول جدید +</button></div>
+        <button id="refresh-stock" type="button" class="secondary">تازه‌سازی موجودی</button>
+        <p class="muted">موجودی ثبت‌شده مجموع تعداد سری‌ها در جایگاه‌هاست.</p>
+        <label for="search">جست‌وجوی نام یا بارکد</label>
+        <input id="search" type="search" placeholder="نام محصول یا بارکد">
+        <p id="list-status" class="muted" role="status"></p>
+        <div id="product-list" class="product-list"></div>
+        <button id="retry" type="button" class="secondary" hidden>تلاش دوباره</button>
+      </section>
+      <div class="details">
+        <section class="panel" aria-labelledby="form-title">
+          <div class="section-head"><h2 id="form-title">محصول جدید</h2><span id="sku" class="muted"></span></div>
+          <form id="product-form">
+            <div class="fields">
+              <label>نام محصول<input name="name" required maxlength="120"></label>
+              <label>برند<input name="brand" maxlength="120"></label>
+              <label>دسته‌بندی<select name="category"><option value="">انتخاب دسته‌بندی</option></select></label>
+              <label>بارکد<input name="barcode" maxlength="100" dir="ltr"></label>
+              <label>وزن یا حجم<input name="weight_or_volume" maxlength="80" placeholder="مثلاً ۵۰۰ گرم"></label>
+              <label>مدت ماندگاری<input name="shelf_life_text" maxlength="120" placeholder="مثلاً ۶ ماه یا ۳۰ روز"></label>
+              <label>قیمت پایه (ریال)<input name="base_price_minor" inputmode="numeric" required></label>
+              <label>قیمت فروش (ریال)<input name="sale_price_minor" inputmode="numeric" required></label>
+              <label>تقویم تاریخ‌گذاری<select name="date_calendar"><option value="JALALI">شمسی</option><option value="GREGORIAN">میلادی</option></select></label>
+              <label class="wide">توضیحات<textarea name="description" rows="3"></textarea></label>
+            </div>
+            <p id="discount" class="muted"></p>
+            <p id="calendar-help" class="muted">تقویم با ثبت اولین سری از تاریخ تولید تشخیص داده می‌شود. پس از ثبت سری قابل تغییر نیست.</p>
+            <button type="submit" id="save-product">ثبت محصول</button>
+          </form>
+        </section>
+        <section class="panel" id="location-panel" aria-labelledby="location-title" hidden>
+          <div class="section-head"><h2 id="location-title">موقعیت در فروشگاه</h2></div>
+          <p id="location-status" class="muted" role="status"></p>
+          <div id="location-list"></div>
+          <h3>پیشنهاد جایگاه</h3>
+          <label>دسته‌بندی جایگاه<select id="placement-category"><option value="">انتخاب دسته‌بندی</option></select></label>
+          <p id="placement-status" class="muted" role="status"></p>
+          <div id="placement-options"></div>
+          <div id="placement-preview" hidden></div>
+        </section>
+        <section class="panel" id="batch-panel" aria-labelledby="batch-title" hidden>
+          <div class="section-head"><h2 id="batch-title">سری‌های تولید</h2><button id="reload-batches" type="button" class="secondary">تازه‌سازی</button></div>
+          <p id="batch-status" class="muted" role="status"></p>
+          <div id="batch-list"></div>
+          <h3>ثبت سری تولید</h3>
+          <form id="batch-form">
+            <div class="fields">
+              <label>شماره سری<input name="batch_number" maxlength="100"></label>
+              <label>تاریخ تولید<input name="production_date" required dir="ltr" placeholder="1403-01-01"></label>
+              <label>تاریخ انقضای روی بسته<input name="expiry_date" dir="ltr" placeholder="اختیاری"></label>
+            </div>
+            <p class="muted">تاریخ را به شکل سال-ماه-روز وارد کنید. اگر انقضا خالی باشد، از مدت ماندگاری محصول محاسبه می‌شود.</p>
+            <button type="submit" id="save-batch">ثبت سری</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

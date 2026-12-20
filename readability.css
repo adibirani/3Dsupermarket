@@ -1,0 +1,23 @@
+.actions { flex-wrap: wrap; }
+.finder-item { margin-bottom: 10px; text-align: right; }
+#guide-hud { position: absolute; top: 85px; right: 108px; z-index: 6; background: #faf8ee; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 22
+px; color: #234d3b; }
+#guide-hud button { border: 0; border-radius: 8px; padding: 5px 9px; color: #234d3b; }
+.actions #crouch[aria-pressed="true"] { background: #d7e5d1; }
+.welcome { max-width: calc(100vw - 120px); }
+#shop-panel { width: 400px; max-width: calc(100vw - 84px); }
+body.panel-open #viewport { right: 484px; }
+@media (max-width: 760px) {
+  .topbar { gap: 8px; }
+  .topbar .brand small, .topbar .brand .divider { display: none; }
+  .controls { flex-wrap: wrap; bottom: 10px; }
+  .controls .actions { max-width: 100%; }
+  .actions button { padding: 8px 10px; }
+  .welcome { max-width: calc(100vw - 100px); }
+  body.panel-open #viewport { right: 84px; }
+}
+
+.help { font-size: 24px; }
+#guide-hud { font-size: 20px; }
+#guide-hud button { font-size: 28px; }
+#shop-panel .finder-item { font-size: 23px; }
